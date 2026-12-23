@@ -1,17 +1,32 @@
-// import * as cdk from 'aws-cdk-lib/core';
-// import { Template } from 'aws-cdk-lib/assertions';
-// import * as TechhealthMigration from '../lib/techhealth-migration-stack';
+import * as cdk from 'aws-cdk-lib';
+import { Template } from 'aws-cdk-lib/assertions';
+import { TechhealthMigrationStack } from '../lib/techhealth-migration-stack';
 
-// example test. To run these tests, uncomment this file along with the
-// example resource in lib/techhealth-migration-stack.ts
-test('SQS Queue Created', () => {
-//   const app = new cdk.App();
-//     // WHEN
-//   const stack = new TechhealthMigration.TechhealthMigrationStack(app, 'MyTestStack');
-//     // THEN
-//   const template = Template.fromStack(stack);
+test('TechHealth infrastructure is created correctly', () => {
+  const app = new cdk.App();
 
-//   template.hasResourceProperties('AWS::SQS::Queue', {
-//     VisibilityTimeout: 300
-//   });
+  const stack = new TechhealthMigrationStack(
+    app,
+    'TestTechHealthStack'
+  );
+
+  const template = Template.fromStack(stack);
+
+  // VPC
+  template.resourceCountIs('AWS::EC2::VPC', 1);
+
+  // Auto Scaling Group
+  template.resourceCountIs('AWS::AutoScaling::AutoScalingGroup', 1);
+
+  // Application Load Balancer
+  template.resourceCountIs(
+    'AWS::ElasticLoadBalancingV2::LoadBalancer',
+    1
+  );
+
+  // RDS Database
+  template.resourceCountIs('AWS::RDS::DBInstance', 1);
+
+  // Secrets Manager
+  template.resourceCountIs('AWS::SecretsManager::Secret', 1);
 });
