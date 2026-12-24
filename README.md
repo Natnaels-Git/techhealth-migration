@@ -66,14 +66,6 @@ flowchart TB
     class RDS database
 ```
 
-### Networking
-- Amazon VPC with CIDR range `10.0.0.0/16`.
-- Two Availability Zones.
-- Public subnets host the Application Load Balancer and EC2 instances.
-- Isolated private subnets host the RDS database.
-- No NAT Gateways are configured.
-
-
 
 ### Networking
 - Amazon VPC with CIDR block `10.0.0.0/16`.
